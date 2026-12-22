@@ -9,7 +9,7 @@
 8,Sitemap & Robots,Static hardcoded lastmod in sitemap.xml,Medium,src/pages/sitemap.xml.ts,S (<4hr),Accurate freshness signals,config
 9,Technical,No custom 404.html (GitHub Pages soft-404 risk),Medium,src/pages/404.astro,S (<4hr),Crawl hygiene,structural
 10,Accessibility,"Missing focus transfer on skip link; smooth-scroll ignored prefers-reduced-motion; cramped 5-item mobile nav",Medium,"src/components/nav.astro; src/layouts/Layout.astro",S (<4hr),WCAG AA / mobile UX,structural
-11,AI / Voice,"No structured Q&A section; llms.txt; or social share buttons",Medium,"src/components/faq.astro; src/site.ts; src/components/writing.astro; llms.txt",S (<4hr),AI Overview / voice visibility,content
+11,AI / Voice,"No structured Q&A section; llms.txt; or social share buttons",Medium,"src/components/faq.astro; src/site.ts; src/components/writing.astro; public/llms.txt",S (<4hr),AI Overview / voice visibility,content
 12,Performance,14 unused template SVG icons + Latin-ext font shipped in dist/,Medium,"public/svg/; public/fonts/",S (<4hr),"-~25 KB transfer; cleaner assets",performance
 13,"JS Framework / A11y","All skill details hidden behind collapsed JS state; accordion button lacked heading semantics",Low,src/React/SkillsList.tsx,S (<4hr),Crawlable content / a11y,structural
 14,Performance,LetterGlitch color interpolation broke after first rgb() transition,Low,src/React/LetterGlitch.tsx,S (<4hr),Runtime stability / INP,performance

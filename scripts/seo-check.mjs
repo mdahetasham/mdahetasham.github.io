@@ -145,6 +145,12 @@ assert(
   "sitemap.xml lists canonical with lastmod",
 );
 
+const llms = existsSync("dist/llms.txt") ? readFileSync("dist/llms.txt", "utf8") : "";
+assert(
+  llms.includes("Mohammed Ahetasham Uddin") && llms.includes("https://f9xr.org/"),
+  "llms.txt is deployed with profile and citation links",
+);
+
 assert(existsSync("dist/404.html"), "Custom 404.html exists");
 if (existsSync("dist/404.html")) {
   const notFound = readFileSync("dist/404.html", "utf8");

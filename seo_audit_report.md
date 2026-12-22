@@ -47,7 +47,7 @@ Before this remediation pass, the site had **4 High**, **8 Medium**, and **4 Low
 | 8 | Sitemap & Robots | Static hardcoded `lastmod` in `sitemap.xml` | Medium | `src/pages/sitemap.xml.ts` | S (<4hr) | Accurate freshness signals | config |
 | 9 | Technical | No custom `404.html` (GitHub Pages soft-404 risk) | Medium | `src/pages/404.astro` | S (<4hr) | Crawl hygiene | structural |
 | 10 | Accessibility | Missing focus transfer on skip link; smooth-scroll ignored `prefers-reduced-motion`; cramped 5-item mobile nav | Medium | `src/components/nav.astro`, `src/layouts/Layout.astro` | S (<4hr) | WCAG AA / mobile UX | structural |
-| 11 | AI / Voice | No structured Q&A section, `llms.txt`, or social share links | Medium | `src/components/faq.astro`, `src/site.ts`, `src/components/writing.astro`, `llms.txt` | S (<4hr) | AI Overview / voice visibility | content |
+| 11 | AI / Voice | No structured Q&A section, `llms.txt`, or social share links | Medium | `src/components/faq.astro`, `src/site.ts`, `src/components/writing.astro`, `public/llms.txt` | S (<4hr) | AI Overview / voice visibility | content |
 | 12 | Performance | 14 unused template SVG icons + Latin-ext font shipped in `dist/` | Medium | `public/svg/`, `public/fonts/` | S (<4hr) | -~25 KB transfer, cleaner assets | performance |
 | 13 | JS Framework / A11y | All skill details hidden behind collapsed JS state; accordion button lacked heading semantics | Low | `src/React/SkillsList.tsx` | S (<4hr) | Crawlable content / a11y | structural |
 | 14 | Performance | LetterGlitch color interpolation broke after first `rgb()` transition | Low | `src/React/LetterGlitch.tsx` | S (<4hr) | Runtime stability / INP | performance |
@@ -476,21 +476,21 @@ Before this remediation pass, the site had **4 High**, **8 Medium**, and **4 Low
 - **Issues Found:** None. **Deliberate exclusions:** `FAQPage` (FAQ rich results fully removed May 7, 2026 per skill v5.3), `HowTo` (deprecated on desktop), `Review` (no first-party reviews), `Article`/`BlogPosting` (articles are hosted on F9XR, not on this domain), `Product`/`Recipe`/`Event`/`VideoObject` (not applicable).
 
 ### 18. AI / AI Overviews / AI Mode / Voice Search
-- **Files Audited:** `public/robots.txt`, `llms.txt`, `src/components/faq.astro`, `src/site.ts`, `src/layouts/Layout.astro`
-- **Passed Checks:** `llms.txt` at root with profile, key pages, preferred citation format, licensing, and stack; `robots.txt` explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, Google-Extended, anthropic-ai, ClaudeBot, PerplexityBot, CCBot; 4 concise Q&A pairs (30-50 word standalone answers) for voice/AI extraction; entity-rich content (>3 named entities per 100 words); stable facts across HTML, JSON-LD, and `llms.txt`; `Person` entity with `@id` and `sameAs`; authoritative outbound citations.
+- **Files Audited:** `public/robots.txt`, `public/llms.txt`, `src/components/faq.astro`, `src/site.ts`, `src/layouts/Layout.astro`
+- **Passed Checks:** `llms.txt` served at `/llms.txt` with profile, key pages, preferred citation format, licensing, and stack; `robots.txt` explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, Google-Extended, anthropic-ai, ClaudeBot, PerplexityBot, CCBot; 4 concise Q&A pairs (30-50 word standalone answers) for voice/AI extraction; entity-rich content (>3 named entities per 100 words); stable facts across HTML, JSON-LD, and `llms.txt`; `Person` entity with `@id` and `sameAs`; authoritative outbound citations.
 - **Issues Found:**
 
   - **Issue 16:** `llms.txt` absent and AI crawlers ungoverned
     - **Severity:** Medium
-    - **Location:** `llms.txt` (new), `public/robots.txt:4-19`
+    - **Location:** `public/llms.txt` (new), `public/robots.txt:4-19`
     - **Problem:** Baseline had no machine-readable summary for LLMs and no explicit robots.txt policy for AI crawlers.
     - **Evidence (baseline):** No `llms.txt` in root; `public/robots.txt` governed only `User-agent: *`.
     - **Impact:** Reduces citation-friendly discoverability in ChatGPT, Claude, Perplexity, and Google AI Mode.
     - **Root Cause:** Template predates AI crawler governance practices.
     - **Ranking Impact:** AI citation/visibility opportunity, aligned with Pillar 9 and Pillar 18 of the audit skill.
-    - **Fix (applied):** Added `llms.txt` (profile, links, preferred citation, licensing) and explicit AI `Allow: /` directives in `public/robots.txt`.
+    - **Fix (applied):** Added `public/llms.txt` (copied by Astro to `dist/llms.txt` and served at `/llms.txt`) with profile, links, preferred citation, and licensing, plus explicit AI `Allow: /` directives in `public/robots.txt`.
     - **Fix Type:** config
-    - **Verification:** `llms.txt` present in root; `robots.txt` lists 8 AI user agents.
+    - **Verification:** `PASS: llms.txt is deployed with profile and citation links` in `scripts/seo-check.mjs`; `robots.txt` lists 8 AI user agents.
 
 ### 19. CI/CD & Automation
 - **Files Audited:** `.github/workflows/deploy-pages.yml`, `.github/workflows/seo-audit.yml`, `scripts/seo-check.mjs`
