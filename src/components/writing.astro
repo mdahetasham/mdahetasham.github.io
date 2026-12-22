@@ -1,0 +1,107 @@
+---
+import { SITE } from "@/site";
+
+const articles = SITE.articles;
+
+const articleListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Selected articles by Mohammed Ahetasham Uddin",
+  itemListElement: articles.map((article, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: article.url,
+    name: article.title,
+  })),
+};
+---
+
+<section
+  id="writing"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+  aria-labelledby="writing-heading"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Notes on growth</h2>
+    <h3 id="writing-heading" class="text-4xl md:text-5xl font-medium mb-8">
+      Writing
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        articles.map((article) => (
+          <article class="group bg-[#1414149c] border border-[var(--white-icon-tr)] rounded-2xl p-6 flex flex-col justify-between hover:border-[var(--sec)] transition-colors duration-300">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3 text-xs text-[var(--white-icon)]">
+                <span class="uppercase tracking-wider text-[var(--sec)]">{article.category}</span>
+                <time datetime={article.date}>
+                  {new Date(article.date).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </time>
+              </div>
+              <h4 class="text-xl font-semibold mb-3 text-[var(--white)]">
+                <a
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[var(--sec)] transition-colors"
+                >
+                  {article.title}
+                </a>
+              </h4>
+              <p class="text-sm text-[var(--white-icon)] leading-relaxed">
+                {article.excerpt}
+              </p>
+            </div>
+            <a
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--sec)] hover:text-[var(--white)] transition-colors"
+              aria-label={`Read article: ${article.title}`}
+            >
+              Read article
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+              </svg>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      href={SITE.socials.articles}
+      class="w-full flex items-center justify-center gap-2 mt-9 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-full bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:scale-105"
+    >
+      <span class="md:text-lg text-md">All articles on F9XR</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="size-6"
+        aria-hidden="true"
+      >
+        <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(articleListJsonLd)}
+/>

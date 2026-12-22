@@ -1,0 +1,60 @@
+---
+import { SITE } from "@/site";
+
+const items = SITE.expertise;
+---
+
+<div
+  class="relative overflow-x-hidden py-8"
+  aria-label="Areas of expertise"
+  role="region"
+>
+  <div
+    class="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[var(--background)] to-transparent z-20"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[var(--background)] to-transparent z-20"
+  ></div>
+
+  <div class="flex animate-scroll w-max will-change-transform">
+    {
+      [...items, ...items].map((item, index) => (
+        <div
+          class="flex items-center gap-3 pr-10 md:pr-14 group"
+          aria-hidden={index >= items.length ? "true" : undefined}
+        >
+          <span class="size-2 rounded-full bg-[var(--sec)] opacity-70" />
+          <span class="text-base md:text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
+            {item}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  @keyframes scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .animate-scroll {
+    animation: scroll 45s linear infinite;
+  }
+
+  @media (min-width: 768px) {
+    .animate-scroll {
+      animation-duration: 40s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scroll {
+      animation: none;
+    }
+  }
+</style>
