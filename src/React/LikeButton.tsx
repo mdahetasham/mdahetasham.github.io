@@ -3,8 +3,6 @@ import { doc, onSnapshot, setDoc, increment } from "firebase/firestore";
 import { db } from "../firebase";
 
 const LikeButton = () => {
-  if (!db) return null;
-
   const [likes, setLikes] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -65,7 +63,7 @@ const LikeButton = () => {
     }
   };
 
-  if (!isClient) return null;
+  if (!db || !isClient) return null;
 
   const borderColorClass = isLiked
     ? "border-[var(--sec)]"

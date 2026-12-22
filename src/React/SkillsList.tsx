@@ -92,7 +92,10 @@ const CategoryIcons: Record<IconKey, React.ReactNode> = {
 };
 
 const SkillsList = ({ skills }: Props) => {
-  const [openItem, setOpenItem] = useState<string | null>(null);
+  // First category is expanded by default so key expertise is visible without JS.
+  const [openItem, setOpenItem] = useState<string | null>(
+    skills[0]?.category ?? null,
+  );
 
   const toggleItem = (item: string) => {
     setOpenItem(openItem === item ? null : item);
@@ -110,31 +113,33 @@ const SkillsList = ({ skills }: Props) => {
           return (
             <li key={category} className="w-full">
               <div className="md:w-[400px] w-full bg-[#1414149c] rounded-2xl text-left hover:bg-opacity-80 transition-all border border-[var(--white-icon-tr)] overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => toggleItem(category)}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  className="flex items-center gap-3 p-4 w-full cursor-pointer text-left"
-                >
-                  {CategoryIcons[icon]}
-                  <span className="flex items-center gap-2 flex-grow justify-between min-w-0">
-                    <span className="block truncate text-[var(--white)] text-lg">
-                      {category}
+                <h3 className="text-lg font-normal">
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(category)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="flex items-center gap-3 p-4 w-full cursor-pointer text-left"
+                  >
+                    {CategoryIcons[icon]}
+                    <span className="flex items-center gap-2 flex-grow justify-between min-w-0">
+                      <span className="block truncate text-[var(--white)] text-lg">
+                        {category}
+                      </span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className={`w-6 h-6 text-[var(--white)] transform transition-transform flex-shrink-0 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      >
+                        <path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z" />
+                      </svg>
                     </span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      className={`w-6 h-6 text-[var(--white)] transform transition-transform flex-shrink-0 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    >
-                      <path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z" />
-                    </svg>
-                  </span>
-                </button>
+                  </button>
+                </h3>
 
                 <div
                   id={panelId}

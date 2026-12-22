@@ -22,10 +22,10 @@ const articleListJsonLd = {
   aria-labelledby="writing-heading"
 >
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Notes on growth</h2>
-    <h3 id="writing-heading" class="text-4xl md:text-5xl font-medium mb-8">
+    <p class="text-lg text-[var(--sec)] mb-2 shiny-sec">Notes on growth</p>
+    <h2 id="writing-heading" class="text-4xl md:text-5xl font-medium mb-8">
       Writing
-    </h3>
+    </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {
@@ -43,7 +43,7 @@ const articleListJsonLd = {
                   })}
                 </time>
               </div>
-              <h4 class="text-xl font-semibold mb-3 text-[var(--white)]">
+              <h3 class="text-xl font-semibold mb-3 text-[var(--white)]">
                 <a
                   href={article.url}
                   target="_blank"
@@ -52,29 +52,51 @@ const articleListJsonLd = {
                 >
                   {article.title}
                 </a>
-              </h4>
+              </h3>
               <p class="text-sm text-[var(--white-icon)] leading-relaxed">
                 {article.excerpt}
               </p>
             </div>
-            <a
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--sec)] hover:text-[var(--white)] transition-colors"
-              aria-label={`Read article: ${article.title}`}
-            >
-              Read article
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="size-4"
-                aria-hidden="true"
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-medium text-[var(--sec)] hover:text-[var(--white)] transition-colors"
+                aria-label={`Read article: ${article.title}`}
               >
-                <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
-              </svg>
-            </a>
+                Read article
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="size-4"
+                  aria-hidden="true"
+                >
+                  <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z" />
+                </svg>
+              </a>
+              <div class="flex items-center gap-3 text-xs text-[var(--white-icon)]">
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(article.url)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[var(--sec)] transition-colors"
+                  aria-label={`Share ${article.title} on LinkedIn`}
+                >
+                  Share on LinkedIn
+                </a>
+                <a
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(article.url)}&text=${encodeURIComponent(article.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[var(--sec)] transition-colors"
+                  aria-label={`Share ${article.title} on X`}
+                >
+                  Share on X
+                </a>
+              </div>
+            </div>
           </article>
         ))
       }

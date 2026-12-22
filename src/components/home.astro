@@ -8,26 +8,31 @@ import { SITE } from "@/site";
 <section class="text-[var(--white)] mt-12 md:mt-0" id="home" aria-labelledby="hero-heading">
   <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
     <div class="text-left space-y-4">
-      <p class="text-md md:text-lg text-[var(--white-icon)]">
-        Hi, I'm <span class="text-[var(--white)] font-medium">{SITE.name}</span>
-      </p>
-      <div
-        class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
+      <h1
+        id="hero-heading"
+        class="text-[var(--white)] text-4xl md:text-6xl font-medium text-pretty leading-tight"
       >
-        <h1
-          id="hero-heading"
-          class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
-        >
+        {SITE.name}{" "}
+        <span class="block text-2xl md:text-3xl font-normal text-[var(--sec)] mt-2">
           {SITE.tagline}
-        </h1>
-        <p class="text-md md:text-2xl text-[var(--white-icon)]">
-          Helping businesses turn digital presence into measurable growth with
-          <span class="text-[var(--sec)] shiny-sec">local SEO</span>, AI-powered
-          web design, and intelligent content workflows.
-        </p>
-      </div>
+        </span>
+      </h1>
+      <p class="text-md md:text-2xl text-[var(--white-icon)]">
+        Helping businesses turn digital presence into measurable growth with{" "}
+        <span class="text-[var(--sec)] shiny-sec">local SEO</span>, AI-powered
+        web design, and intelligent content workflows.
+      </p>
       <p class="text-sm md:text-base text-[var(--white-icon)]">
-        {SITE.role} · {SITE.location}
+        Client Relations Associate at{" "}
+        <a
+          href={SITE.employer.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--white)] font-medium hover:text-[var(--sec)] transition-colors"
+        >
+          {SITE.employer.name}
+        </a>
+        {" · "}{SITE.location}
       </p>
       <div class="flex justify-start flex-wrap gap-2 pt-3 md:pt-6">
         <a
@@ -119,13 +124,13 @@ import { SITE } from "@/site";
     <LogoWall />
 
     <div class="flex flex-col lg:flex-row items-center gap-8">
-      <SkillsList client:load skills={SITE.skills} />
+      <SkillsList client:idle skills={SITE.skills} />
       <div
         class="flex justify-center md:w-full md:h-[292px] size-[290px] pt-3 md:pt-9 md:ml-16"
         aria-hidden="true"
       >
         <LetterGlitch
-          client:load
+          client:visible
           glitchColors={["#5e4491", "#A476FF", "#241a38"]}
           glitchSpeed={33}
           centerVignette={false}

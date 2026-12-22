@@ -4,13 +4,25 @@ import { SITE } from "@/site";
 interface Props {
   title: string;
   description?: string;
+  ogDescription?: string;
+  robots?: string;
+  canonical?: string | false;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  ogDescription = description,
+  robots = "index, follow, max-image-preview:large",
+  canonical: canonicalProp,
+} = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
 const asset = (path: string) => `${baseUrl}${path.replace(/^\//, "")}`;
 
-const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const canonical =
+  canonicalProp === false
+    ? null
+    : canonicalProp ?? new URL(Astro.url.pathname, SITE.url).toString();
 const ogImage = new URL("og.image.png", SITE.url).toString();
 
 const personJsonLd = {
@@ -26,13 +38,15 @@ const personJsonLd = {
   email: `mailto:${SITE.email}`,
   worksFor: {
     "@type": "Organization",
+    "@id": `${SITE.employer.url}#organization`,
     name: SITE.employer.name,
     url: SITE.employer.url,
   },
-  alumniOf: {
+  alumniOf: SITE.education.map((entry) => ({
     "@type": "CollegeOrUniversity",
-    name: SITE.education[0].school,
-  },
+    name: entry.school,
+    url: entry.url,
+  })),
   knowsAbout: SITE.expertise,
   sameAs: Object.values(SITE.socials),
   address: {
@@ -42,12 +56,20 @@ const personJsonLd = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE.employer.url}#organization`,
+  name: SITE.employer.name,
+  url: SITE.employer.url,
+};
+
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE.url}#website`,
   url: SITE.url,
-  name: SITE.title,
+  name: SITE.shortName,
   description: SITE.description,
   inLanguage: "en",
   publisher: { "@id": `${SITE.url}#person` },
@@ -63,9 +85,9 @@ const websiteJsonLd = {
     <meta name="description" content={description} />
     <meta name="keywords" content={SITE.keywords.join(", ")} />
     <meta name="author" content={SITE.name} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#101010" />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href={asset("favicon.png")} />
     <link rel="sitemap" type="application/xml" href={asset("sitemap.xml")} />
 
@@ -82,9 +104,10 @@ const websiteJsonLd = {
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={ogDescription} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content={SITE.ogImageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -92,7 +115,7 @@ const websiteJsonLd = {
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
 
@@ -100,7 +123,11 @@ const websiteJsonLd = {
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify([personJsonLd, websiteJsonLd])}
+      set:html={JSON.stringify([
+        personJsonLd,
+        organizationJsonLd,
+        websiteJsonLd,
+      ])}
     />
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
@@ -117,8 +144,7 @@ const websiteJsonLd = {
 <style is:global>
   @font-face {
     font-family: "Montserrat Variable";
-    src: url("/fonts/montserrat-latin-wght-normal.woff2")
-      format("woff2-variations");
+    src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2");
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;

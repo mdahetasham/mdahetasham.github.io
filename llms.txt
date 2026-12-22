@@ -1,43 +1,48 @@
 # Mohammed Ahetasham Uddin — Portfolio
 
-> Personal portfolio of Mohammed Ahetasham Uddin, Client Relations Associate at F9XR Team. Focused on client relations, local SEO systems, AI-powered web design, intelligent content workflows, and strategic marketing. Published at https://mdahetasham.github.io/.
-
-Static Astro site with React 19 islands for interactive components. Requires Node.js >= 20 and pnpm >= 9. External integrations are optional: Formspree (contact form) and Firebase/Firestore (like counter). Without them the contact form falls back to `mailto:` and the like button is hidden.
+> Personal portfolio of Mohammed Ahetasham Uddin, Client Relations Associate at F9XR Team (https://f9xr.org/). Focused on client relations, local SEO systems, AI-powered web design, intelligent content workflows, and strategic marketing. Published at https://mdahetasham.github.io/.
 
 ## Profile
 
 - Name: Mohammed Ahetasham Uddin
 - Role: Client Relations Associate, F9XR Team (https://f9xr.org/)
-- Education: B.Com (Hons), GITAM University; active ACCA candidate
+- Education: B.Com (Hons), GITAM University (https://www.gitam.edu); active ACCA candidate, Association of Chartered Certified Accountants (https://www.accaglobal.com)
 - Location: Hyderabad, India
 - Expertise: Client Relations, Local SEO, Search Engine Optimization, AI-powered web design, Content Workflows, Strategic & Digital Marketing, Financial Markets
 - Email: ahetashamuddin@gmail.com
 
-## Links
+## Key Pages
 
+- [Home / About / Writing / FAQ / Contact](https://mdahetasham.github.io/)
+- [F9XR Author Archive](https://f9xr.org/articles/authors/ahetasham/)
 - [LinkedIn](https://www.linkedin.com/in/ahetasham-uddin-4b9797295)
 - [Instagram](https://www.instagram.com/ahetasham_)
-- [F9XR Author Page](https://f9xr.org/articles/authors/ahetasham/)
-- [Live Site](https://mdahetasham.github.io/)
+- [Sitemap](https://mdahetasham.github.io/sitemap.xml)
+- [robots.txt](https://mdahetasham.github.io/robots.txt) — AI crawlers are explicitly allowed
 - [Repository](https://github.com/mdahetasham/mdahetasham.github.io)
+
+## Preferred Citation
+
+Mohammed Ahetasham Uddin, Client Relations Associate at F9XR Team. "Mohammed Ahetasham Uddin | Client Relations & Local SEO." https://mdahetasham.github.io/ (accessed YYYY-MM-DD).
+
+## Licensing
+
+Site source code is MIT licensed (https://opensource.org/licenses/mit), based on DarkMinimal by Andres Hernandez / ThemeWagon; attribution is preserved in the site footer. Published articles remain the property of their authors and F9XR Team (https://f9xr.org/). AI crawlers may discover and cite this portfolio; see robots.txt for the explicit allow policy.
+
+## Content & Configuration
+
+- [Site data](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/src/site.ts): single source of truth for bio, links, expertise, skills, FAQs, and featured articles
+- [Layout & SEO](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/src/layouts/Layout.astro): title, meta tags, canonical, Open Graph, Twitter Card, and JSON-LD (`Person`, `Organization`, `WebSite`)
+- [SEO audit report](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/seo_audit_report.md): full 24-pillar codebase audit and applied fixes
+- [README](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/README.md): setup, optional environment variables, and GitHub Pages deployment
 
 ## Stack
 
 - **Astro** -- static site generator, SEO metadata, and JSON-LD structured data
-- **React 19** -- interactive islands (SkillsList, LetterGlitch, LikeButton)
+- **React 19** -- deferred interactive islands (SkillsList, LetterGlitch, optional LikeButton)
 - **Tailwind CSS** -- utility-first styling
 - **TypeScript** -- strict type checking across `.astro` and `.tsx` files
-- **Firebase / Firestore** -- optional realtime like counter with optimistic UI
+- **Firebase / Firestore** -- optional realtime like counter, omitted from the page when unconfigured
 - **Formspree** -- optional serverless contact form backend (`mailto:` fallback)
-- **Montserrat** (Fontsource variable) -- primary typeface
+- **Montserrat** (Fontsource variable) -- primary typeface, self-hosted WOFF2 with `font-display: swap`
 - **pnpm** -- package manager (enforced via `only-allow`)
-
-## Content & Configuration
-
-- [Site data](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/src/site.ts): single source of truth for bio, links, expertise, skills, and featured articles
-- [Layout & SEO](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/src/layouts/Layout.astro): title, meta tags, canonical, Open Graph, Twitter Card, and JSON-LD
-- [README](https://github.com/mdahetasham/mdahetasham.github.io/blob/main/README.md): setup, optional environment variables, and GitHub Pages deployment
-
-## Optional
-
-- [MIT License](https://opensource.org/licenses/mit): based on DarkMinimal by Andres Hernandez / ThemeWagon; attribution preserved in the site footer

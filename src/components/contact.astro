@@ -8,10 +8,10 @@ const formspreeEndpoint =
 
 <section id="contact" class="w-full py-12 border-t border-[#ffffff10]" aria-labelledby="contact-heading">
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</h2>
-    <h3 id="contact-heading" class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
+    <p class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</p>
+    <h2 id="contact-heading" class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
       Contact
-    </h3>
+    </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="text-[var(--white-icon)] space-y-4">
         <p>
@@ -62,7 +62,7 @@ const formspreeEndpoint =
         <form
           id="contact-form"
           action={formspreeEndpoint || `mailto:${SITE.email}`}
-          method={formspreeEndpoint ? "POST" : "get"}
+          method="post"
           data-endpoint={formspreeEndpoint}
           data-email={SITE.email}
           class="flex flex-col gap-4"

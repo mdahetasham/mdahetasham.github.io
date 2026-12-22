@@ -1,0 +1,17 @@
+#,Pillar,Issue,Severity,File,Effort,Traffic Impact,Fix Type
+1,"On-Page / Linking","No dofollow main-content link to https://f9xr.org/ (F9XR Team)",High,"src/components/home.astro; src/components/about.astro; src/components/footer.astro",S (<4hr),"+5-10% entity/authority signals",linking
+2,"E-E-A-T / Schema","www.gitam.edu and www.accaglobal.com missing from copy and JSON-LD alumniOf/sameAs",High,"src/components/about.astro; src/layouts/Layout.astro; src/components/footer.astro",S (<4hr),"+5-8% entity association",schema
+3,On-Page,"219-char meta description truncated; og:description duplicated it verbatim",High,src/site.ts,S (<4hr),"+3-7% organic CTR",metadata
+4,On-Page,"H1 omitted primary entity (""Client Relations & Digital Growth"")",High,src/components/home.astro,S (<4hr),"+3-6% entity salience",metadata
+5,On-Page,"Three Astro whitespace collisions (with local SEO , / byAndres Hernandez / byThemeWagon(MIT License))",Medium,"src/components/home.astro; src/components/footer.astro",S (<4hr),Readability / trust polish,content
+6,"JS Framework / Perf.","client:load hydration + 446 KB Firebase island referenced without secrets",Medium,"src/components/home.astro; src/components/footer.astro; src/layouts/Layout.astro",S (<4hr),"-446 KB JS; better LCP/INP",performance
+7,Sitemap & Robots,No AI crawler governance in robots.txt,Medium,public/robots.txt,S (<4hr),AI Overviews / citation readiness,config
+8,Sitemap & Robots,Static hardcoded lastmod in sitemap.xml,Medium,src/pages/sitemap.xml.ts,S (<4hr),Accurate freshness signals,config
+9,Technical,No custom 404.html (GitHub Pages soft-404 risk),Medium,src/pages/404.astro,S (<4hr),Crawl hygiene,structural
+10,Accessibility,"Missing focus transfer on skip link; smooth-scroll ignored prefers-reduced-motion; cramped 5-item mobile nav",Medium,"src/components/nav.astro; src/layouts/Layout.astro",S (<4hr),WCAG AA / mobile UX,structural
+11,AI / Voice,"No structured Q&A section; llms.txt; or social share buttons",Medium,"src/components/faq.astro; src/site.ts; src/components/writing.astro; llms.txt",S (<4hr),AI Overview / voice visibility,content
+12,Performance,14 unused template SVG icons + Latin-ext font shipped in dist/,Medium,"public/svg/; public/fonts/",S (<4hr),"-~25 KB transfer; cleaner assets",performance
+13,"JS Framework / A11y","All skill details hidden behind collapsed JS state; accordion button lacked heading semantics",Low,src/React/SkillsList.tsx,S (<4hr),Crawlable content / a11y,structural
+14,Performance,LetterGlitch color interpolation broke after first rgb() transition,Low,src/React/LetterGlitch.tsx,S (<4hr),Runtime stability / INP,performance
+15,CI/CD,No automated post-build SEO regression check,Low,".github/workflows/seo-audit.yml; scripts/seo-check.mjs",M (1-3d),Prevents future regressions,config
+16,Sitemap & Robots,IndexNow key file and URL submission not configured,Low,"Root <key>.txt + CI notification (post-deploy)",S (<4hr),Faster Bing indexation,config

@@ -2,17 +2,25 @@
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
+import About from "@/components/about.astro";
 import Writing from "@/components/writing.astro";
+import Faq from "@/components/faq.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 import { SITE } from "@/site";
 ---
 
-<Layout title={SITE.title} description={SITE.description}>
+<Layout
+  title={SITE.title}
+  description={SITE.description}
+  ogDescription={SITE.ogDescription}
+>
   <Nav />
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <Home />
+    <About />
     <Writing />
+    <Faq />
     <Contact />
   </main>
   <Footer />

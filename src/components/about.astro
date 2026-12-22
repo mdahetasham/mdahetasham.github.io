@@ -1,0 +1,76 @@
+---
+import { SITE } from "@/site";
+---
+
+<section
+  id="about"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+  aria-labelledby="about-heading"
+>
+  <div class="max-w-5xl mx-auto">
+    <p class="text-lg text-[var(--sec)] mb-2 shiny-sec">Background</p>
+    <h2 id="about-heading" class="text-4xl md:text-5xl font-medium mb-8">
+      About
+    </h2>
+    <div class="space-y-5 text-base md:text-lg text-[var(--white-icon)] leading-relaxed max-w-3xl">
+      <p>
+        I'm {SITE.name}, a Client Relations Associate at{" "}
+        <a
+          href={SITE.employer.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--white)] font-medium underline decoration-[var(--sec)] underline-offset-4 hover:text-[var(--sec)] transition-colors"
+        >
+          {SITE.employer.name}
+        </a>{" "}
+        in {SITE.location}. I work with business owners to translate digital
+        goals into measurable growth—from local SEO and technical search research
+        to AI-powered web design and practical content workflows.
+      </p>
+      <p>
+        My academic background combines a B.Com (Hons) from{" "}
+        <a
+          href={SITE.links.gitam}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--white)] font-medium underline decoration-[var(--sec)] underline-offset-4 hover:text-[var(--sec)] transition-colors"
+        >
+          GITAM University
+        </a>{" "}
+        with active study toward the ACCA Qualification at the{" "}
+        <a
+          href={SITE.links.acca}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--white)] font-medium underline decoration-[var(--sec)] underline-offset-4 hover:text-[var(--sec)] transition-colors"
+        >
+          Association of Chartered Certified Accountants (ACCA)
+        </a>
+        . That finance foundation shapes how I approach client reporting,
+        prioritization, and commercial outcomes.
+      </p>
+      <p>
+        At F9XR Team I also write about search updates, AI discoverability, and
+        local marketing. Browse my published work in the{" "}
+        <a
+          href={SITE.socials.articles}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--white)] font-medium underline decoration-[var(--sec)] underline-offset-4 hover:text-[var(--sec)] transition-colors"
+        >
+          F9XR author archive
+        </a>{" "}
+        or connect with me on{" "}
+        <a
+          href={SITE.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--white)] font-medium underline decoration-[var(--sec)] underline-offset-4 hover:text-[var(--sec)] transition-colors"
+        >
+          LinkedIn
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</section>

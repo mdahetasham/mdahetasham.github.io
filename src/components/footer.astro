@@ -1,5 +1,6 @@
 ---
 import LikeButton from "../React/LikeButton.tsx";
+import { db } from "@/firebase";
 import { SITE } from "@/site";
 
 const currentYear = new Date().getFullYear();
@@ -49,7 +50,7 @@ const socialLinks = [
             ))
           }
         </div>
-        <LikeButton client:load />
+        {db && <LikeButton client:idle />}
       </div>
 
       <div class="flex flex-col items-center lg:items-start space-y-6">
@@ -99,9 +100,39 @@ const socialLinks = [
           Background
         </h2>
         <ul class="space-y-3 text-sm text-[var(--white-icon)] max-w-xs">
-          <li>Client Relations Associate at F9XR Team</li>
-          <li>B.Com (Hons), GITAM University</li>
-          <li>Active ACCA Candidate</li>
+          <li>
+            Client Relations Associate at{" "}
+            <a
+              href={SITE.employer.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--white)] hover:text-[var(--sec)] transition-colors"
+            >
+              F9XR Team
+            </a>
+          </li>
+          <li>
+            B.Com (Hons),{" "}
+            <a
+              href={SITE.links.gitam}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--white)] hover:text-[var(--sec)] transition-colors"
+            >
+              GITAM University
+            </a>
+          </li>
+          <li>
+            Active ACCA Candidate,{" "}
+            <a
+              href={SITE.links.acca}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--white)] hover:text-[var(--sec)] transition-colors"
+            >
+              ACCA Global
+            </a>
+          </li>
         </ul>
         <a
           href={SITE.socials.articles}
@@ -119,7 +150,7 @@ const socialLinks = [
         Copyright © {currentYear} {SITE.name}. All rights reserved.
         <br />
         <span class="text-xs">
-          Based on the DarkMinimal template by
+          Based on the DarkMinimal template by{" "}
           <a
             href="https://github.com/Gothsec"
             target="_blank"
@@ -128,7 +159,7 @@ const socialLinks = [
           >
             Andres Hernandez
           </a>
-          , distributed by
+          {", distributed by "}
           <a
             href="https://themewagon.com"
             target="_blank"
@@ -137,7 +168,7 @@ const socialLinks = [
           >
             ThemeWagon
           </a>
-          (MIT License).
+          {" "}(MIT License).
         </span>
       </p>
     </div>

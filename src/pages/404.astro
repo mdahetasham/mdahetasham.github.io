@@ -1,0 +1,32 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+import { SITE } from "@/site";
+---
+
+<Layout
+  title={`Page not found | ${SITE.shortName}`}
+  description="The requested page could not be found on Mohammed Ahetasham Uddin's portfolio."
+  robots="noindex, follow"
+  canonical={false}
+>
+  <Nav />
+  <main id="main-content" tabindex="-1" class="py-32 text-[var(--white)]">
+    <div class="max-w-5xl mx-auto text-center space-y-6">
+      <p class="text-lg text-[var(--sec)]">404</p>
+      <h1 class="text-4xl md:text-5xl font-medium">Page not found</h1>
+      <p class="text-[var(--white-icon)]">
+        That page doesn't exist here. Head back to the homepage to explore my
+        work and writing.
+      </p>
+      <a
+        href={SITE.url}
+        class="inline-block px-6 py-3 rounded-full border border-[var(--white-icon-tr)] bg-[#1414149c] text-[var(--white)] hover:border-[var(--sec)] hover:text-[var(--sec)] transition-colors"
+      >
+        Back to home
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>

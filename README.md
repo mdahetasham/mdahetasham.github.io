@@ -17,9 +17,10 @@ pnpm preview
 
 Almost all personal details, links, expertise, and featured articles live in a single file: **`src/site.ts`**. Update it to change your name, bio, social links, skills, or writing without touching component markup.
 
-- `src/layouts/Layout.astro` — SEO metadata, canonical URL, Open Graph / Twitter cards, and JSON-LD structured data (`Person`, `WebSite`).
+- `src/layouts/Layout.astro` — SEO metadata, canonical URL, Open Graph / Twitter cards, and JSON-LD structured data (`Person`, `Organization`, `WebSite`).
 - `src/components/writing.astro` — featured articles and `ItemList` structured data.
-- `public/og.image.png`, `public/favicon.png`, `public/robots.txt`, `public/sitemap.xml` — social and crawler assets.
+- `src/pages/sitemap.xml.ts`, `src/pages/404.astro`, `scripts/seo-check.mjs` — dynamic sitemap, custom 404 page, and post-build SEO regression guard.
+- `public/og.image.png`, `public/favicon.png`, `public/robots.txt`, `llms.txt` — social and crawler assets.
 - `astro.config.mjs` — `site` is set to `https://mdahetasham.github.io` with `base: "/"` for a GitHub Pages user site.
 
 ## Optional environment variables
