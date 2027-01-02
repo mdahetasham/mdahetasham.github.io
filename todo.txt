@@ -1,0 +1,17 @@
+add do follow link to f9xr.org - F9XR Team
+
+make sure spaces between text are well.
+
+also include link to:
+https://www.accaglobal.com
+https://www.gitam.edu
+
+boost seo 
+
+
+use this SKILL:
+https://github.com/f9xr/seo-audit-report-skill.git
+
+and do a complete codebase audit, and fix all issuess.
+
+
